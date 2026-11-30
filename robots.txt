@@ -1,6 +1,7 @@
 # Search engines and AI answer engines may crawl and show this site
 User-agent: *
 Allow: /
+Disallow: /peek/
 
 # AI training crawlers are blocked
 User-agent: GPTBot

@@ -224,6 +224,35 @@ dialog.bio::backdrop{background:rgba(27,12,23,0.7)}
 .social:hover{background:#A02A50;border-color:#A02A50;color:#FFFFFF}
 .social:focus-visible{outline:3px solid #B3345A;outline-offset:3px}
 </style>
+<style>
+#peek-open:hover{background:#F6B6C8}
+#peek-open:focus-visible,.peek-close:focus-visible,.peek-cta:focus-visible{outline:3px solid #F29DB6;outline-offset:3px}
+dialog.peek{position:relative;width:min(780px,calc(100% - 24px));height:min(900px,calc(100dvh - 32px));max-height:none;padding:0;border:1px solid #4A2A3E;border-radius:8px;background:#22101C;color:#F3E4E8;box-shadow:0 30px 80px rgba(0,0,0,0.6);overflow:hidden}
+dialog.peek[open]{display:flex;flex-direction:column;animation:peekFlip .8s cubic-bezier(.2,.75,.2,1) both}
+dialog.peek::backdrop{background:rgba(12,5,10,0.82)}
+dialog.peek[open]::backdrop{animation:peekFade .5s ease both}
+dialog.peek::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22200%22%3E%3Ctext%20x%3D%22160%22%20y%3D%22100%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-24%20160%20100%29%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2217%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.055%22%3E%26%23169%3B%20ORNELLA%20VEE%3C/text%3E%3C/svg%3E")}
+@keyframes peekFlip{from{opacity:0;transform:perspective(1500px) rotateY(-95deg) scale(.88)}60%{opacity:1}to{opacity:1;transform:perspective(1500px) rotateY(0) scale(1)}}
+@keyframes peekFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){dialog.peek[open],dialog.peek[open]::backdrop{animation:peekFade .2s ease both}}
+.peek *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+.peek-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px 14px 28px;border-bottom:1px solid #4A2A3E;background:#22101C;position:relative;z-index:4}
+.peek-eyebrow{margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#F29DB6;font-weight:500}
+.peek-book{margin:0;font-family:'Bodoni Moda',Georgia,serif;font-size:26px;font-style:italic;line-height:1.2}
+.peek-close{flex:0 0 auto;width:44px;height:44px;border:0;border-radius:50%;background:#3A1D30;color:#F3E4E8;font-size:26px;line-height:1;cursor:pointer}
+.peek-close:hover{background:#4F2841}
+.peek-scroll{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:36px 28px 48px}
+.peek-page{max-width:60ch;margin:0 auto;font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.85}
+.peek-note{margin:0 0 32px;padding:12px 16px;border:1px solid #4A2A3E;border-radius:6px;font-family:'Jost',system-ui,sans-serif;font-size:14px;line-height:1.5;color:#D9C2CA}
+.peek-page h2{margin:0 0 28px;font-family:'Bodoni Moda',Georgia,serif;font-weight:500;font-size:clamp(28px,5vw,38px);line-height:1.15;text-wrap:balance}
+.peek-page p{margin:0 0 1.15em}
+.peek-page .peek-gap{height:1.4em}
+.peek-end{margin-top:48px;padding-top:28px;border-top:1px solid #4A2A3E;display:flex;flex-direction:column;gap:14px;font-family:'Jost',system-ui,sans-serif;font-size:15px;line-height:1.6;color:#D9C2CA}
+.peek-end strong{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;font-size:24px;color:#F3E4E8}
+.peek-cta{align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 28px;background:#F29DB6;color:#1B0C17;text-decoration:none;font-weight:500;border-radius:999px;-webkit-user-select:auto;user-select:auto}
+@media (max-width:520px){.peek-scroll{padding:28px 20px 40px}.peek-page{font-size:18px}.peek-head{padding-left:20px}}
+@media print{dialog.peek{display:none!important}}
+</style>
 </head>
 <body>
 <div style="background:#FBF3F4;color:#2A1324;font-family:'Jost',system-ui,sans-serif;font-size:17px;line-height:1.6">
@@ -334,7 +363,7 @@ dialog.bio::backdrop{background:rgba(27,12,23,0.7)}
 <p style="margin:0">He was never supposed to see her again.</p>
 </div>
 <p style="margin:0;font-size:14px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#D9C2CA">Releasing January 2027 &middot; Darker themes, written for adult readers</p>
-<a href="https://www.instagram.com/authorornellavee/" target="_blank" rel="noopener" style="display:inline-flex;align-self:flex-start;align-items:center;min-height:44px;padding:0 24px;background:#F29DB6;color:#1B0C17;text-decoration:none;font-weight:500;border-radius:999px;margin-top:6px">Get the first look</a>
+<button type="button" id="peek-open" style="display:inline-flex;align-self:flex-start;align-items:center;min-height:48px;padding:0 28px;background:#F29DB6;color:#1B0C17;border:0;font:inherit;font-weight:500;cursor:pointer;border-radius:999px;margin-top:6px">Check Sneak Peek</button>
 </div>
 <img src="images/roman-cover.jpg" width="1000" height="1250" loading="lazy" decoding="async" alt="Cover of Roman by Ornella Vee: a book draped in white lace beside two bullet casings, releasing January 2027" style="flex:0 1 400px;width:100%;max-width:400px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;display:block">
 </div>
@@ -397,6 +426,65 @@ b.addEventListener('click',function(){last=b;d.showModal();});
 d.querySelector('[data-close-bio]').addEventListener('click',function(){d.close();});
 d.addEventListener('click',function(e){if(e.target===d)d.close();});
 d.addEventListener('close',function(){if(last)last.focus();});
+})();
+</script>
+<dialog class="peek" id="peek-dialog" aria-label="Roman, chapter 1 sneak peek">
+<div class="peek-head">
+<div><p class="peek-eyebrow">Sneak peek</p><p class="peek-book">Roman</p></div>
+<button type="button" class="peek-close" data-close-peek aria-label="Close sneak peek">&times;</button>
+</div>
+<div class="peek-scroll" id="peek-scroll" tabindex="0">
+<div class="peek-page">
+<p class="peek-note">Contains strong language and adult content. For readers 18 and over.</p>
+<h2 id="peek-title"></h2>
+<div id="peek-text" aria-live="polite">Loading&hellip;</div>
+<div class="peek-end">
+<strong>End of the sneak peek</strong>
+<p style="margin:0">Roman by Ornella Vee releases January 2027.</p>
+<a class="peek-cta" href="https://www.instagram.com/authorornellavee/" target="_blank" rel="noopener">Follow for release news</a>
+<p style="margin:0;font-size:13px">&copy; 2026 Ornella Vee. All rights reserved. This excerpt is protected by copyright and may not be copied, reproduced, shared or distributed in any form.</p>
+</div>
+</div>
+</div>
+</dialog>
+<script>
+(function(){
+var dlg=document.getElementById('peek-dialog'),btn=document.getElementById('peek-open');
+if(!dlg||!btn||typeof dlg.showModal!=='function')return;
+var textEl=document.getElementById('peek-text'),titleEl=document.getElementById('peek-title'),scroller=document.getElementById('peek-scroll');
+var shot=new Audio('sounds/gunshot.mp3');shot.preload='auto';
+var chapter=null,loading=null;
+function load(){
+if(chapter)return Promise.resolve(chapter);
+if(!loading)loading=fetch('peek/chapter-1.json',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('load');return r.json();}).then(function(j){chapter=j;return j;}).catch(function(e){loading=null;throw e;});
+return loading;
+}
+function render(c){
+titleEl.textContent=c.title;
+var frag=document.createDocumentFragment();
+c.paragraphs.forEach(function(t){
+var el=document.createElement(t.trim()?'p':'div');
+if(t.trim())el.textContent=t;else el.className='peek-gap';
+frag.appendChild(el);
+});
+textEl.textContent='';textEl.appendChild(frag);
+}
+btn.addEventListener('click',function(){
+try{shot.currentTime=0;var p=shot.play();if(p&&p.catch)p.catch(function(){});}catch(e){}
+textEl.textContent='Loading\u2026';titleEl.textContent='';
+dlg.showModal();scroller.scrollTop=0;
+load().then(render).catch(function(){textEl.textContent='Sorry, the sneak peek could not load. Please close this window and try again.';});
+});
+function close(){dlg.close();}
+dlg.querySelector('[data-close-peek]').addEventListener('click',close);
+dlg.addEventListener('click',function(e){if(e.target===dlg)close();});
+dlg.addEventListener('close',function(){textEl.textContent='';titleEl.textContent='';btn.focus();});
+['copy','cut','contextmenu','dragstart','selectstart'].forEach(function(n){dlg.addEventListener(n,function(e){e.preventDefault();});});
+document.addEventListener('keydown',function(e){
+if(!dlg.open)return;
+if((e.ctrlKey||e.metaKey)&&'cxasup'.indexOf(e.key.toLowerCase())>-1&&e.key.length===1)e.preventDefault();
+});
+document.addEventListener('copy',function(e){if(dlg.open)e.preventDefault();});
 })();
 </script>
 </body>
